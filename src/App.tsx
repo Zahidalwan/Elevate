@@ -96,8 +96,8 @@ export default function App() {
       "Landing page biasanya 2–3 minggu, aplikasi web dengan backend 6–10 minggu, tergantung kompleksitas fitur.",
     ],
     [
-      "Apakah saya mendapat source code sepenuhnya?",
-      "Ya. Setelah pelunasan, seluruh source code, dokumentasi, dan akses repositori diserahkan sepenuhnya kepada Anda.",
+      "Apakah bisa melakukan konsultasi sebelum proyek dimulai?",
+      "Tentu. Kami menyediakan sesi konsultasi awal untuk memahami kebutuhan, tujuan, target pengguna, dan gambaran proyek sebelum proses pengerjaan dimulai.",
     ],
     [
       "Teknologi apa saja yang digunakan?",
@@ -146,9 +146,11 @@ export default function App() {
 
         <div className="nav-cta">
           <a
-            href="#contact"
+            href="https://wa.me/6281219118993?text=Halo%2C%20saya%20ingin%20mendiskusikan%20proyek%20dengan%20Elevate."
             className="btn btn-primary-dark"
             onClick={closeMobileNav}
+            target="_blank"
+            rel="noopener noreferrer"
           >
             Mulai Proyek →
           </a>
@@ -194,7 +196,7 @@ export default function App() {
 
             <div className="hero-stats">
               <div className="hstat">
-                <b>120+</b>
+                <b>5</b>
                 <span>Proyek Selesai</span>
               </div>
               <div className="hstat">
@@ -202,7 +204,7 @@ export default function App() {
                 <span>Klien Puas</span>
               </div>
               <div className="hstat">
-                <b>8thn</b>
+                <b>3thn</b>
                 <span>Pengalaman</span>
               </div>
               <div className="hstat">
@@ -324,55 +326,67 @@ export default function App() {
         </div>
       </section>
 
-      <section className="features" id="process">
+      <section className="process-timeline" id="process">
         <div className="wrap">
           <div className="section-head">
-            <h2 style={{ color: "var(--black-text)" }}>
-              Dibangun dengan standar production-grade.
-            </h2>
-            <p style={{ color: "var(--black-text-dim)" }}>
-              Setiap proyek melewati checklist yang sama.
+            <div>
+              <div className="eyebrow">Alur Pengerjaan</div>
+              <h2>Timeline membangun produk digital Anda.</h2>
+            </div>
+
+            <p>
+              Setiap proyek dikerjakan secara bertahap agar proses tetap
+              terarah, transparan, dan mudah dipantau.
             </p>
           </div>
 
-          <div className="feat-grid">
+          <div className="timeline">
             {[
-              [
-                "Aksesibilitas WCAG",
-                "Kontras, navigasi keyboard, dan struktur semantik diuji di setiap rilis.",
-              ],
-              [
-                "Keamanan OWASP",
-                "Validasi input, proteksi XSS/CSRF, dan audit dependensi rutin.",
-              ],
-              [
-                "CI/CD Otomatis",
-                "Setiap commit diuji dan di-deploy melalui pipeline GitHub Actions.",
-              ],
-              [
-                "Responsif Penuh",
-                "Diuji dari layar 320px hingga monitor ultrawide.",
-              ],
-              [
-                "Testing Menyeluruh",
-                "Unit test, integration test, dan end-to-end test dengan Playwright.",
-              ],
-              [
-                "Monitoring Real-time",
-                "Error tracking dan uptime monitoring aktif sejak hari peluncuran.",
-              ],
-              [
-                "Dokumentasi Lengkap",
-                "README, panduan environment, dan diagram arsitektur diserahkan bersama kode.",
-              ],
-              [
-                "Skalabilitas Cloud",
-                "Infrastruktur siap tumbuh di AWS, Vercel, atau Supabase sesuai kebutuhan.",
-              ],
-            ].map(([title, desc]) => (
-              <div className="feat" key={title}>
-                <h3>{title}</h3>
-                <p>{desc}</p>
+              {
+                number: "01",
+                title: "Discovery",
+                desc: "Memahami kebutuhan bisnis, target pengguna, tujuan proyek, serta fitur utama yang dibutuhkan.",
+              },
+              {
+                number: "02",
+                title: "UI/UX Design",
+                desc: "Menyusun wireframe, user flow, visual design, dan design system sebelum masuk tahap development.",
+              },
+              {
+                number: "03",
+                title: "Development",
+                desc: "Mengubah desain menjadi produk nyata menggunakan teknologi modern seperti React, Next.js, dan Node.js.",
+              },
+              {
+                number: "04",
+                title: "Testing",
+                desc: "Melakukan pengujian fitur, responsivitas, performa, keamanan, dan memastikan tidak ada masalah sebelum rilis.",
+              },
+              {
+                number: "05",
+                title: "Launch",
+                desc: "Deployment ke production, konfigurasi domain dan server, serta memastikan website siap digunakan.",
+              },
+              {
+                number: "06",
+                title: "Maintenance",
+                duration: "Setelah Launch",
+                desc: "Monitoring, perbaikan bug, update keamanan, dan pengembangan fitur lanjutan sesuai kebutuhan.",
+              },
+            ].map((step) => (
+              <div className="timeline-item" key={step.number}>
+                <div className="timeline-marker">
+                  <span>{step.number}</span>
+                </div>
+
+                <div className="timeline-content">
+                  <div className="timeline-top">
+                    <h3>{step.title}</h3>
+                    <span>{step.duration}</span>
+                  </div>
+
+                  <p>{step.desc}</p>
+                </div>
               </div>
             ))}
           </div>
@@ -393,7 +407,7 @@ export default function App() {
             {[
               [
                 "Starter",
-                "Rp 15jt",
+                "Rp 300.000+",
                 "/proyek",
                 "Untuk landing page atau website profil bisnis.",
                 [
@@ -406,7 +420,7 @@ export default function App() {
               ],
               [
                 "Growth",
-                "Rp 45jt",
+                "Rp 1jt+",
                 "/proyek",
                 "Untuk aplikasi web dengan sistem backend & autentikasi.",
                 [
@@ -585,10 +599,16 @@ export default function App() {
             Siap membangun sesuatu yang benar-benar mengangkat produk Anda?
           </h2>
           <div className="cta-actions">
-            <a href="mailto:hello@elevate.dev" className="btn btn-primary-dark">
-              hello@elevate.dev
+            <a
+              href="https://wa.me/6281219118993?text=Halo%2C%20saya%20ingin%20mendiskusikan%20proyek%20dengan%20Elevate."
+              className="btn btn-primary-dark"
+            >
+              Diskusikan Proyek Anda
             </a>
-            <a href="tel:+622100000000" className="btn btn-ghost-dark">
+            <a
+              href="https://wa.me/6281219118993?text=Halo%2C%20saya%20ingin%20mendiskusikan%20proyek%20dengan%20Elevate."
+              className="btn btn-ghost-dark"
+            >
               Jadwalkan Panggilan
             </a>
           </div>
@@ -626,23 +646,27 @@ export default function App() {
 
             <div className="foot-col">
               <h4>Kontak</h4>
-              <a href="mailto:hello@elevate.dev">hello@elevate.dev</a>
-              <a href="tel:+622100000000">+62 21 0000 0000</a>
-              <a href="#contact">Jakarta, Indonesia</a>
+              <p>hello@elevate.dev</p>
+              <a href="https://wa.me/6281219118993?text=Halo%2C%20saya%20ingin%20mendiskusikan%20proyek%20dengan%20Elevate.">
+                +62 812-1911-8993
+              </a>
+              <a href="#contact">Bekasi, Indonesia</a>
             </div>
 
             <div className="foot-col">
               <h4>Sosial</h4>
-              <a href="#">Instagram</a>
-              <a href="#">LinkedIn</a>
-              <a href="#">GitHub</a>
-              <a href="#">Dribbble</a>
+              <a href="https://www.instagram.com/studioelevate.id/">
+                Instagram
+              </a>
+              <p>LinkedIn</p>
+              <p>GitHub</p>
+              <p>Dribbble</p>
             </div>
           </div>
 
           <div className="foot-bottom">
             <span>© 2026 ELEVATE STUDIO. SEMUA HAK DILINDUNGI.</span>
-            <span>DESAIN & DIBANGUN DENGAN ♥ DI JAKARTA</span>
+            <span>DESAIN & DIBANGUN DENGAN ♥ DI BEKASI</span>
           </div>
         </div>
       </footer>
